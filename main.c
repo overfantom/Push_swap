@@ -88,60 +88,59 @@ static int repetition_check(t_list *head,int tmp)
   	}
   	return(0);
 }
-t_list	*create_stack(char **tokens)
+void	create_stack(char **tokens,t_list **head)
 {
 	int	index;
 	int	*tmp;
-	t_list	*head;
 	t_list	*new_node;
 	index = 0;
 	if(!fine_input(tokens[index]))
-    		return NULL;
+    		return ;
 	tmp = malloc(sizeof(int));
 	if(!tmp)
-		return NULL;
+		return ;
 	*tmp = ft_atoi(tokens[index]);
-	head = ft_lstnew(tmp);
-	if(!head)
+	*head = ft_lstnew(tmp);
+	if(!*head)
 	{
 		free(tmp);
-		return NULL;
+		return ;
 	}
 	index++;
 	while(tokens[index]!=NULL)
 	{
     		if(!fine_input(tokens[index]))
 		{
-			ft_lstclear(&head,free);
-      			return NULL;
+			ft_lstclear(head,free);
+      			return ;
 		}
 		tmp = malloc(sizeof(int));
 		if(!tmp)
 		{
-			ft_lstclear(&head, free);
-			return NULL;
+			ft_lstclear(head, free);
+			return ;
 		}
 		*tmp = ft_atoi(tokens[index]);
-    		if(repetition_check(head,*tmp))
+    		if(repetition_check(*head,*tmp))
 		{
 			free(tmp);
-			ft_lstclear(&head, free);
-      			return NULL;
+			ft_lstclear(head, free);
+      			return ;
 		}
 		new_node = ft_lstnew(tmp);
 		if(!new_node)
 		{
 			free(tmp);
-			ft_lstclear(&head,free);
-			return NULL;
+			ft_lstclear(head,free);
+			return ;
 		}
-		ft_lstadd_back(&head,new_node);
+		ft_lstadd_back(head,new_node);
 		index++;
 
 	}
-	return (head);
+	return;
 }
-void print_list(t_list *list)
+static void print_list(t_list *list)
 {
     while (list)
     {
@@ -157,8 +156,10 @@ int	main(int ac, char **av)
 	char **tokens = malloc(sizeof(char *) * (word_count+1));
 	if(!words_copy(ac,av,tokens))
 		return(1);
+	for (int k = 0; tokens[k]; k++)
+    		printf("token[%d]=[%s]\n", k, tokens[k]);
 	t_list *head;
-	head = create_stack(tokens);
+	create_stack(tokens,&head);
 	if(!head)
 	{
 		printf("error\n");

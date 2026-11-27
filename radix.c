@@ -15,31 +15,45 @@ void *empty(void *node)
 }
 void	buble_sort(t_list **list)
 {
-	int i;
+   int     swapped;
+    t_list  *current;
+    t_list  *prev;
 
-	i = 1;
-	t_list *store = *list;
-	while(i!=0)
-	{
-		i = 0;
-		while(*list != NULL && (*list)->next != NULL)
-		{
-			if((*list)->next != NULL && *(int *)(*list)->content > *(int *)(*list)->next->content)
-			{
-				if(i == 0)
-					store = (*list)->next;
-				swap(list);
-				i++;
-			}
-			printf("%d",*(int *)(*list)->content);
-		*list=(*list)->next;
-		}
-		*list = store;
-		printf("\n");
-	}
+    swapped = 1;
+    while (swapped)
+    {
+        swapped = 0;
+        current = *list;
+        prev = NULL;
+        while (current && current->next)
+        {
+            if (*(int *)current->content > *(int *)current->next->content)
+            {
+                swap(&current);
+                if (prev == NULL)
+                    *list = current;
+                else
+                    prev->next = current;
+                swapped = 1;
+            }
+            prev = current;
+            current = current->next;
+        }
+    }
+}
+void print_list(t_list *list)
+{
+    while (list)
+    {
+        printf("%d ", *(int *)list->content);
+        list = list->next;
+    }
+    printf("\n");
 }
 void	radix(t_list **stack_A)
 {
 	t_list *copy = ft_lstmap(*stack_A,empty,&del);
 	t_list *tmp = copy;
+	buble_sort(&copy);
+	print_list(copy);
 }
