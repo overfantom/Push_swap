@@ -156,8 +156,6 @@ int	main(int ac, char **av)
 	char **tokens = malloc(sizeof(char *) * (word_count+1));
 	if(!words_copy(ac,av,tokens))
 		return(1);
-	for (int k = 0; tokens[k]; k++)
-    		printf("token[%d]=[%s]\n", k, tokens[k]);
 	t_list *head;
 	create_stack(tokens,&head);
 	if(!head)
@@ -166,6 +164,6 @@ int	main(int ac, char **av)
 		return(1);
 	}
 	printf("correct\n");
-	print_list(head);
+	//print_list(head);
 	radix(&head);
 }

@@ -45,15 +45,54 @@ void print_list(t_list *list)
 {
     while (list)
     {
-        printf("%d ", *(int *)list->content);
+        printf("%d ranking(%d)\n", *(int *)list->content,list->index);
         list = list->next;
     }
     printf("\n");
+}
+void	ranking(t_list **copy)
+{
+	int i;
+	t_list *current;
+
+	i = 0;
+	current = *copy;
+
+	while(current)
+	{
+		current->index = i;
+		i++;
+		current = current->next;
+	}	
+}
+void	set_rank(t_list **list,t_list **copy)
+{
+	t_list *current_list;
+	t_list *current_copy;
+
+	current_list = *list;
+	while(current_list!=NULL)
+	{
+		current_copy = *copy;
+		while(current_copy!=NULL)
+		{
+			if(*(int *)current_copy->content==*(int *)current_list->content)
+			{
+				current_list->index=current_copy->index;
+			}
+			current_copy=current_copy->next;
+		}
+		current_list=current_list->next;
+	}
 }
 void	radix(t_list **stack_A)
 {
 	t_list *copy = ft_lstmap(*stack_A,empty,&del);
 	t_list *tmp = copy;
 	buble_sort(&copy);
+	ranking(&copy);
 	print_list(copy);
+	set_rank(stack_A, &copy);
+	printf("now this one\n");
+	print_list(*stack_A);
 }
