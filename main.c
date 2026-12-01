@@ -2,7 +2,7 @@
 #include "libft.h"
 #include <stdio.h>
 
-void	radix(t_list **stack_A);
+void	radix(t_list **stack_A, t_list **stack_B);
 //it counts the words
 static int	words_counter(int ac, char **av)
 {
@@ -154,16 +154,20 @@ int	main(int ac, char **av)
 	int word_count;
 	word_count = words_counter(ac,av);
 	char **tokens = malloc(sizeof(char *) * (word_count+1));
+	t_list	*stack_A;
+	t_list	*stack_B; 
+
+	stack_A = NULL;
+	stack_B = NULL;
 	if(!words_copy(ac,av,tokens))
 		return(1);
-	t_list *head;
-	create_stack(tokens,&head);
-	if(!head)
+	create_stack(tokens,&stack_A);
+	if(!stack_A)
 	{
 		printf("error\n");
 		return(1);
 	}
 	printf("correct\n");
 	//print_list(head);
-	radix(&head);
+	radix(&stack_A,&stack_B);
 }

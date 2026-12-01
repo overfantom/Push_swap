@@ -85,7 +85,38 @@ void	set_rank(t_list **list,t_list **copy)
 		current_list=current_list->next;
 	}
 }
-void	radix(t_list **stack_A)
+void	class(t_list **stack_A, t_list **stack_B)
+{
+	int size = ft_lstsize(*stack_A);
+	int i = 0;
+	int n = 0;
+	while(n<4)
+	{
+		i = 0;
+		while(i<size)
+		{
+			if(((*stack_A)->index >> n) & 1)
+			{
+        			rotate(stack_A);
+				printf("ra\n");
+			}
+			else 
+			{
+					
+        			push(stack_A, stack_B);
+				printf("pb\n");
+			}
+			i++;
+		}
+		while(*stack_B!=NULL)
+		{
+			push(stack_B, stack_A);
+			printf("pa\n");
+		}
+		n++;
+	}
+}
+void	radix(t_list **stack_A, t_list **stack_B)
 {
 	t_list *copy = ft_lstmap(*stack_A,empty,&del);
 	t_list *tmp = copy;
@@ -93,6 +124,6 @@ void	radix(t_list **stack_A)
 	ranking(&copy);
 	print_list(copy);
 	set_rank(stack_A, &copy);
-	printf("now this one\n");
+	class(stack_A, stack_B);
 	print_list(*stack_A);
 }
