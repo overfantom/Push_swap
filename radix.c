@@ -122,7 +122,7 @@ void	radix(t_list **stack_A, t_list **stack_B)
 	t_list *tmp = copy;
 	buble_sort(&copy);
 	ranking(&copy);
-	print_list(copy);
+	//print_list(copy);
 	set_rank(stack_A, &copy);
 	class(stack_A, stack_B);
 	print_list(*stack_A);
