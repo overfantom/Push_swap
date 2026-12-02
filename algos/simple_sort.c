@@ -16,7 +16,8 @@ void simple_sort(t_list **a, t_list **b)
         {
             while(min_pos > 0)
             {
-                ra(a);
+                rotate(a);
+                ft_printf("ra\n");
                 min_pos--;
             }
         }
@@ -25,15 +26,17 @@ void simple_sort(t_list **a, t_list **b)
             rot = size - min_pos;
             while(rot > 0)
             {
-                rra(a);
+                rev_rot(a);
+                ft_printf("rrb\n");
                 rot--;
             }
         }
-        pb(a,b);    
+        push(a,b);
+        ft_printf("pb\n");    
     }
     while(*b)
     {
-        ft_printf("r");
-        pa(b,a);
+        push(b,a);
+        ft_printf("pa\n");
     }
 }

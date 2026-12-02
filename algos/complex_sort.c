@@ -1,20 +1,8 @@
 #include "../libft.h"
-#include "../stack.h"
 #include <stdio.h>
 #include "../ft_printf/ft_printf.h"
 #include "../utils/utils.h"
-void del(void *node)
-{
-	free(node);
-}
-void *empty(void *node)
-{
-	int *copy = malloc(sizeof(int));
-	if (!copy)
-		return NULL;
-	*copy = *(int *)node;
-	return copy;
-}
+#include "../operations/operations.h"
 void print_list(t_list *list)
 {
     while (list)

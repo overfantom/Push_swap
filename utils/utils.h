@@ -9,4 +9,6 @@ int find_max_pos(t_list *stack);
 void	buble_sort(t_list **list);
 void	ranking(t_list **copy);
 void	set_rank(t_list **list,t_list **copy);
+void del(void *node);
+void *empty(void *node);
 #endif

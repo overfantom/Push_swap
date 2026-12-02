@@ -16,13 +16,20 @@ void bring_max_to_top(t_list **b)
     {
         rot = max_index_pos;
         while(rot-- > 0)
-            rb(b);
+        {
+            rotate(b);
+            ft_printf("rb\n");
+        }
     }
     else
     {  
         rot = size_b - max_index_pos; 
          while(rot-- > 0)
-             rrb(b);
+         {
+            rev_rot(b);
+            ft_printf("rrb\n");
+         }
+
      }
 }
 void    push_back_to_a(t_list **a, t_list **b)
@@ -30,7 +37,8 @@ void    push_back_to_a(t_list **a, t_list **b)
     while (*b)
     {
         bring_max_to_top(b);
-        pa(a, b);
+        push(b, a);
+        ft_printf("pa\n");
     }
 }
 void medium_sort(t_list **a, t_list **b)
@@ -45,6 +53,11 @@ void medium_sort(t_list **a, t_list **b)
     chunk_size = get_chunk_size(size);
     start = 0;
     end = chunk_size -1;
+    t_list *copy = ft_lstmap(*a,empty,&del);
+	t_list *tmp = copy;
+	buble_sort(&copy);
+	ranking(&copy);
+	set_rank(a, &copy);
     while(*a)
     {
         i = 0;
@@ -52,12 +65,20 @@ void medium_sort(t_list **a, t_list **b)
         while( *a && i++ < size)
         {
             if((*a)->index >= start && (*a)->index <= end)
-                pb(a, b);
+            {
+                push(a, b);
+                ft_printf("pa\n");
+                //ft_printf("%d",(*a)->index);
+            }
             else
-                ra(a);
+            {
+                rotate(a);
+                ft_printf("ra\n");
+            }
         }
         start = end + 1;
         end = end + chunk_size;
     }
     push_back_to_a(a, b);
 }
+

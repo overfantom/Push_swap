@@ -78,8 +78,8 @@ static int fine_input(char *tokens)
 	int n;
 	int flag = 0;
 	n = 0;
-	if(tokens[n]=='-' || tokens[n]=='+')
-		n++;
+	//if(tokens[n]=='-' || tokens[n]=='+')
+	//	n++;
 	while(tokens[n])
 	{
 		if(flag = is_flag(&tokens[n]))
@@ -121,6 +121,8 @@ int	create_stack(char **tokens,t_list **head)
 	{
 		exist = algo;
 	}
+	else if(algo = 1)
+	{
 	tmp = malloc(sizeof(int));
 	if(!tmp)
 		return 0;
@@ -131,6 +133,7 @@ int	create_stack(char **tokens,t_list **head)
 		free(tmp);
 		return 0;
 	}
+}
 	index++;
 	while(tokens[index]!=NULL)
 	{
@@ -146,27 +149,27 @@ int	create_stack(char **tokens,t_list **head)
 		}
 		else if(algo == 1)
 		{
-		tmp = malloc(sizeof(int));
-		if(!tmp)
-		{
-			ft_lstclear(head, free);
-			return 0;
-		}
-		*tmp = ft_atoi(tokens[index]);
-    		if(repetition_check(*head,*tmp))
-		{
-			free(tmp);
-			ft_lstclear(head, free);
-      			return 0;
-		}
-		new_node = ft_lstnew(tmp);
-		if(!new_node)
-		{
-			free(tmp);
-			ft_lstclear(head,free);
-			return 0;
-		}
-		ft_lstadd_back(head,new_node);
+			tmp = malloc(sizeof(int));
+			if(!tmp)
+			{
+				ft_lstclear(head, free);
+				return 0;
+			}
+			*tmp = ft_atoi(tokens[index]);
+				if(repetition_check(*head,*tmp))
+			{
+				free(tmp);
+				ft_lstclear(head, free);
+					return 0;
+			}
+			new_node = ft_lstnew(tmp);
+			if(!new_node)
+			{
+				free(tmp);
+				ft_lstclear(head,free);
+				return 0;
+			}
+			ft_lstadd_back(head,new_node);
 		}
 		index++;
 
@@ -196,13 +199,13 @@ int	main(int ac, char **av)
 	if(!words_copy(ac,av,tokens))
 		return(1);
 	algo = create_stack(tokens,&stack_A);
-	printf("%d",algo);
+	//printf("%d",algo);
 	if(!stack_A)
 	{
 		printf("error\n");
 		return(1);
 	}
-	printf("correct\n");
+	//printf("correct\n");
 	if(algo == 2)
 	{
 		simple_sort(&stack_A, &stack_B);
@@ -215,4 +218,5 @@ int	main(int ac, char **av)
 	{
 		complex_sort(&stack_A, &stack_B);
 	}
+	print_list(stack_A);
 }
