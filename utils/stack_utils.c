@@ -83,3 +83,67 @@ int find_max_pos(t_list *stack)
     }
     return pos;
 }
+void	buble_sort(t_list **list)
+{
+   int     swapped;
+    t_list  *current;
+    t_list  *prev;
+
+    swapped = 1;
+    while (swapped)
+    {
+        swapped = 0;
+        current = *list;
+        prev = NULL;
+        while (current && current->next)
+        {
+            if (*(int *)current->content > *(int *)current->next->content)
+            {
+                swap(&current);
+                if (prev == NULL)
+                    *list = current;
+                else
+                    prev->next = current;
+                swapped = 1;
+            }
+            prev = current;
+            current = current->next;
+        }
+    }
+}
+void	ranking(t_list **copy)
+{
+	int i;
+	t_list *current;
+
+	i = 0;
+	current = *copy;
+
+	while(current)
+	{
+		current->index = i;
+		i++;
+		current = current->next;
+	}
+}
+void	set_rank(t_list **list,t_list **copy)
+{
+	t_list *current_list;
+	t_list *current_copy;
+
+	current_list = *list;
+	while(current_list!=NULL)
+	{
+		current_copy = *copy;
+		while(current_copy!=NULL)
+		{
+			if(*(int *)current_copy->content==*(int *)current_list->content)
+			{
+				current_list->index=current_copy->index;
+			}
+			current_copy=current_copy->next;
+		}
+		current_list=current_list->next;
+	}
+}
+

@@ -62,13 +62,29 @@ static int	words_copy(int ac, char **av,char **tokens)
     return (1);
 }
 //it check if all is digit
+int	is_flag(char *tokens)
+{
+	if(!ft_strncmp((const char *)tokens,"--simple",ft_strlen("--simple")))
+		return 2;
+	else if(!ft_strncmp((const char *)tokens,"--medium",ft_strlen("--medium")))
+		return 3;
+	else if(!ft_strncmp((const char *)tokens,"--complex",ft_strlen("--complex")))
+		return 4;
+	return 0;
+}
+
 static int fine_input(char *tokens)
 {
 	int n;
+	int flag = 0;
 	n = 0;
 	while(tokens[n])
 	{
-		if(!ft_isdigit(tokens[n]))
+		if(flag = is_flag(&tokens[n]))
+		{
+			return flag;
+		}
+		else if(!ft_isdigit(tokens[n]))
 			return 0;
 		n++;
 	}
@@ -86,57 +102,74 @@ static int repetition_check(t_list *head,int tmp)
   	}
   	return(0);
 }
-void	create_stack(char **tokens,t_list **head)
+int	create_stack(char **tokens,t_list **head)
 {
 	int	index;
 	int	*tmp;
 	t_list	*new_node;
+	int	algo = 0;
+	int	exist = 1;
 	index = 0;
-	if(!fine_input(tokens[index]))
-    		return ;
+	algo = fine_input(tokens[index]);
+	if(algo == 0)
+	{
+    		return 0;
+	}
+	else if((exist == 1) && (algo == 2 ||algo == 3 || algo == 4))
+	{
+		exist = algo;
+	}
 	tmp = malloc(sizeof(int));
 	if(!tmp)
-		return ;
+		return 0;
 	*tmp = ft_atoi(tokens[index]);
 	*head = ft_lstnew(tmp);
 	if(!*head)
 	{
 		free(tmp);
-		return ;
+		return 0;
 	}
 	index++;
 	while(tokens[index]!=NULL)
 	{
-    		if(!fine_input(tokens[index]))
+		algo = fine_input(tokens[index]);
+    		if(algo == 0||(algo == 2 || algo == 3 ||algo == 4) && (exist == 2 ||exist == 3 || exist == 4))
 		{
 			ft_lstclear(head,free);
-      			return ;
+      			return 0;
 		}
+		else if((exist == 1) && (algo == 2 ||algo == 3 || algo == 4))
+        	{
+			exist = algo;
+		}
+		else if(algo == 1)
+		{
 		tmp = malloc(sizeof(int));
 		if(!tmp)
 		{
 			ft_lstclear(head, free);
-			return ;
+			return 0;
 		}
 		*tmp = ft_atoi(tokens[index]);
     		if(repetition_check(*head,*tmp))
 		{
 			free(tmp);
 			ft_lstclear(head, free);
-      			return ;
+      			return 0;
 		}
 		new_node = ft_lstnew(tmp);
 		if(!new_node)
 		{
 			free(tmp);
 			ft_lstclear(head,free);
-			return ;
+			return 0;
 		}
 		ft_lstadd_back(head,new_node);
+		}
 		index++;
 
 	}
-	return;
+	return exist;
 }
 static void print_list(t_list *list)
 {
@@ -154,19 +187,30 @@ int	main(int ac, char **av)
 	char **tokens = malloc(sizeof(char *) * (word_count+1));
 	t_list	*stack_A;
 	t_list	*stack_B; 
+	int algo;
 
 	stack_A = NULL;
 	stack_B = NULL;
 	if(!words_copy(ac,av,tokens))
 		return(1);
-	create_stack(tokens,&stack_A);
+	algo = create_stack(tokens,&stack_A);
+	printf("%d",algo);
 	if(!stack_A)
 	{
 		printf("error\n");
 		return(1);
 	}
 	printf("correct\n");
-	//print_list(head);
-	//radix(&stack_A,&stack_B);
-	simple_sort(&stack_A, &stack_B);
+	if(algo == 2)
+	{
+		simple_sort(&stack_A, &stack_B);
+	}
+	else if(algo == 3)
+	{
+		medium_sort(&stack_A, &stack_B);
+	}
+	else if(algo == 4)
+	{
+		complex_sort(&stack_A, &stack_B);
+	}
 }

@@ -2,6 +2,7 @@
 #include "../stack.h"
 #include <stdio.h>
 #include "../ft_printf/ft_printf.h"
+#include "utils/utils.h"
 void del(void *node)
 {
 	free(node);
@@ -14,34 +15,6 @@ void *empty(void *node)
 	*copy = *(int *)node;
 	return copy;
 }
-void	buble_sort(t_list **list)
-{
-   int     swapped;
-    t_list  *current;
-    t_list  *prev;
-
-    swapped = 1;
-    while (swapped)
-    {
-        swapped = 0;
-        current = *list;
-        prev = NULL;
-        while (current && current->next)
-        {
-            if (*(int *)current->content > *(int *)current->next->content)
-            {
-                swap(&current);
-                if (prev == NULL)
-                    *list = current;
-                else
-                    prev->next = current;
-                swapped = 1;
-            }
-            prev = current;
-            current = current->next;
-        }
-    }
-}
 void print_list(t_list *list)
 {
     while (list)
@@ -50,41 +23,6 @@ void print_list(t_list *list)
         list = list->next;
     }
     printf("\n");
-}
-void	ranking(t_list **copy)
-{
-	int i;
-	t_list *current;
-
-	i = 0;
-	current = *copy;
-
-	while(current)
-	{
-		current->index = i;
-		i++;
-		current = current->next;
-	}	
-}
-void	set_rank(t_list **list,t_list **copy)
-{
-	t_list *current_list;
-	t_list *current_copy;
-
-	current_list = *list;
-	while(current_list!=NULL)
-	{
-		current_copy = *copy;
-		while(current_copy!=NULL)
-		{
-			if(*(int *)current_copy->content==*(int *)current_list->content)
-			{
-				current_list->index=current_copy->index;
-			}
-			current_copy=current_copy->next;
-		}
-		current_list=current_list->next;
-	}
 }
 void	class(t_list **stack_A, t_list **stack_B)
 {
@@ -117,7 +55,7 @@ void	class(t_list **stack_A, t_list **stack_B)
 		n++;
 	}
 }
-void	simple_sort(t_list **stack_A, t_list **stack_B)
+void	complex_sort(t_list **stack_A, t_list **stack_B)
 {
 	t_list *copy = ft_lstmap(*stack_A,empty,&del);
 	t_list *tmp = copy;

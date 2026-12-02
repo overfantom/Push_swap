@@ -32,5 +32,8 @@ void simple_sort(t_list **a, t_list **b)
         pb(a,b);    
     }
     while(*b)
+    {
+        ft_printf("r");
         pa(b,a);
+    }
 }
