@@ -1,4 +1,7 @@
-void bring_max_to_top(t_node **b)
+#include "../ft_printf/ft_printf.h"
+#include "../libft.h"
+#include "../operations/operations.h"
+void bring_max_to_top(t_list **b)
 {
     int rot;
     int max_index_pos;
@@ -21,7 +24,7 @@ void bring_max_to_top(t_node **b)
              rrb(b);
      }
 }
-void    push_back_to_a(t_node **a, t_node **b)
+void    push_back_to_a(t_list **a, t_list **b)
 {
     while (*b)
     {
@@ -29,7 +32,7 @@ void    push_back_to_a(t_node **a, t_node **b)
         pa(a, b);
     }
 }
-void medium_sort(t_node **a, t_node **b)
+void medium_sort(t_list **a, t_list **b)
 {
     int size;
     int chunk_size;
@@ -37,14 +40,14 @@ void medium_sort(t_node **a, t_node **b)
     int start;
     int end;
    
-    size = stack_size(*a);
+    size = ft_lstsize(*a);
     chunk_size = get_chunk_size(size);
     start = 0;
     end = chunk_size -1;
     while(*a)
     {
         i = 0;
-        size = stack_size(*a);
+        size = ft_lst_size(*a);
         while( *a && i++ < size)
         {
             if((*a)->index >= start && (*a)->index <= end)

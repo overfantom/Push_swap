@@ -1,9 +1,7 @@
 #include <unistd.h>
 #include "libft.h"
 #include <stdio.h>
-
-void	radix(t_list **stack_A, t_list **stack_B);
-//it counts the words
+#include "algos/algos.h"
 static int	words_counter(int ac, char **av)
 {
     int     i;

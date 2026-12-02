@@ -1,4 +1,5 @@
 #include "../libft.h"
+#include "../ft_printf/ft_printf.h"
 static void swap(t_list **stack)
 {
     t_list *first;

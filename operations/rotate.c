@@ -1,10 +1,11 @@
 #include "../libft.h"
+#include "../ft_printf/ft_printf.h"
 static void rotate(t_list **stack)
 {
     t_list *first;
     t_list *last;
 
-    if(!stack || !*stack || !*stack -> next)
+    if(!stack || !*stack || !(*stack) -> next)
         return;
     first = *stack;
     *stack = first-> next;
@@ -16,14 +17,14 @@ static void rotate(t_list **stack)
 }
 void ra(t_list **a)
 {
-    if (!a || !*a || !*a -> next)
+    if (!a || !*a || !(*a) -> next)
         return;
     rotate(a);
     ft_printf("ra\n");
 }
 void rb(t_list **b)
 {
-    if (!b || !*b || !*b-> next)
+    if (!b || !*b || !(*b)-> next)
         return;
     rotate(b);
     ft_printf("rb\n");

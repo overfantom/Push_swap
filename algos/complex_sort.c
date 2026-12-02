@@ -1,6 +1,7 @@
 #include "../libft.h"
 #include "../stack.h"
 #include <stdio.h>
+#include "../ft_printf/ft_printf.h"
 void del(void *node)
 {
 	free(node);
@@ -116,7 +117,7 @@ void	class(t_list **stack_A, t_list **stack_B)
 		n++;
 	}
 }
-void	radix(t_list **stack_A, t_list **stack_B)
+void	simple_sort(t_list **stack_A, t_list **stack_B)
 {
 	t_list *copy = ft_lstmap(*stack_A,empty,&del);
 	t_list *tmp = copy;

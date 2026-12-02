@@ -1,9 +1,10 @@
 #include "../libft.h"
+#include "../ft_printf/ft_printf.h"
 static void rev_rot(t_list **stack)
 {
     t_list *prev;
     t_list *last;
-    if(!stack || !*stack || !*stack -> next)
+    if(!stack || !*stack || !(*stack) -> next)
         return;
   
     prev = NULL;
@@ -19,14 +20,14 @@ static void rev_rot(t_list **stack)
 }
 void rra(t_list **a)
 {
-    if (!a || !*a || !*a -> next)
+    if (!a || !*a || !(*a) -> next)
         return;
     rev_rot(a);
     ft_printf("rra\n");
 }
 void rrb(t_list **b)
 {
-    if (!b || !*b || !*b-> next)
+    if (!b || !*b || !(*b) -> next)
         return;
     rev_rot(b);
     ft_printf("rrb\n");

@@ -1,4 +1,7 @@
 #include "../libft.h"
+#include "../ft_printf/ft_printf.h"
+#include "../operations/operations.h"
+#include "../utils/utils.h"
 void simple_sort(t_list **a, t_list **b)
 {
     int size;
@@ -8,7 +11,7 @@ void simple_sort(t_list **a, t_list **b)
     while(*a)
     {
          min_pos = find_min_position(*a);
-         size = stack_size(*a);
+         size = ft_lstsize(*a);
         if(min_pos <= size/2)
         {
             while(min_pos > 0)
@@ -22,7 +25,7 @@ void simple_sort(t_list **a, t_list **b)
             rot = size - min_pos;
             while(rot > 0)
             {
-                rra(a)
+                rra(a);
                 rot--;
             }
         }

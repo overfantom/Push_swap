@@ -1,3 +1,4 @@
+#include "../libft.h"
 int stack_size(t_list *stack)
 {
     int count;
@@ -15,11 +16,11 @@ int find_min(t_list *stack)
     int min;
     if(!stack)
         return (0);
-    min = stack -> value;
+    min = *(int *)stack -> content;
     while(stack)
     {
-        if(min > stack-> value)
-            min =  stack -> value;
+        if(min > *(int *)stack-> content)
+            min =  *(int *)stack -> content;
         stack = stack ->next;
     }
     return (min);
@@ -35,7 +36,7 @@ int find_min_position(t_list *stack)
     min = find_min(stack);
     while(stack)
     {
-        if(stack -> value == min)
+        if(*(int*)stack -> content == min)
             return pos;
         stack = stack -> next;
         pos++;
