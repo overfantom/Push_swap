@@ -1,0 +1,32 @@
+void simple_sort(t_node **a, t_node **b)
+{
+    int size;
+    int min_pos;
+    int rot;
+   
+    while(*a)
+    {
+         min_pos = find_min_position(*a);
+         size = stack_size(*a);
+        if(min_pos <= size/2)
+        {
+            while(min_pos > 0)
+            {
+                ra(a);
+                min_pos--;
+            }
+        }
+        else
+        {
+            rot = size - min_pos;
+            while(rot > 0)
+            {
+                rra(a)
+                rot--;
+            }
+        }
+        pb(a,b);    
+    }
+    while(*b)
+        pa(b,a);
+}

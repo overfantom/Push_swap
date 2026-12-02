@@ -1,9 +1,10 @@
-static void swap(t_node **stack)
+#include "libft.h"
+void swap(t_list **stack)
 {
-    t_node *first;
-    t_node *second;
+    t_list *first;
+    t_list *second;
 
-    if(!stack || !*stack || !*stack -> next)
+    if(!stack || !*stack || !(*stack) -> next)
         return;
     first = *stack;
     second = first -> next;
@@ -11,9 +12,9 @@ static void swap(t_node **stack)
     second -> next = first;
     *stack = second;
 }
-static void push(t_node **src, t_node**dest)
+void push(t_list **src, t_list **dest)
 {
-    t_node *a;
+    t_list *a;
 
       if(!src || !*src || !dest )
         return;
@@ -22,12 +23,12 @@ static void push(t_node **src, t_node**dest)
     a -> next = *dest;
     *dest = a;
 }
-static void rotate(t_node **stack)
+void rotate(t_list **stack)
 {
-    t_node *first;
-    t_node *last;
+    t_list *first;
+    t_list *last;
 
-    if(!stack || !*stack || !*stack -> next)
+    if(!stack || !*stack || !(*stack) -> next)
         return;
     first = *stack;
     *stack = first-> next;
@@ -37,11 +38,11 @@ static void rotate(t_node **stack)
         last = last -> next;
     last -> next = first;
 }
-static void rev_rot(t_node **stack)
+void rev_rot(t_list **stack)
 {
-    t_node *prev;
-    t_node *last;
-    if(!stack || !*stack || !*stack -> next)
+    t_list *prev;
+    t_list *last;
+    if(!stack || !*stack || !(*stack) -> next)
         return;
   
     prev = NULL;
