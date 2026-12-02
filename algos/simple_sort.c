@@ -1,4 +1,5 @@
-void simple_sort(t_node **a, t_node **b)
+#include "../libft.h"
+void simple_sort(t_list **a, t_list **b)
 {
     int size;
     int min_pos;

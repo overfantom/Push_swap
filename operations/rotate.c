@@ -1,7 +1,8 @@
-static void rotate(t_node **stack)
+#include "../libft.h"
+static void rotate(t_list **stack)
 {
-    t_node *first;
-    t_node *last;
+    t_list *first;
+    t_list *last;
 
     if(!stack || !*stack || !*stack -> next)
         return;
@@ -13,21 +14,21 @@ static void rotate(t_node **stack)
         last = last -> next;
     last -> next = first;
 }
-void ra(t_node **a)
+void ra(t_list **a)
 {
     if (!a || !*a || !*a -> next)
         return;
     rotate(a);
     ft_printf("ra\n");
 }
-void rb(t_node **b)
+void rb(t_list **b)
 {
     if (!b || !*b || !*b-> next)
         return;
     rotate(b);
     ft_printf("rb\n");
 }
-void rr(t_node **a, t_node **b)
+void rr(t_list **a, t_list **b)
 {
   
    int performed = 0;

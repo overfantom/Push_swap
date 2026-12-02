@@ -1,7 +1,8 @@
-
-static void push(t_node **src, t_node**dest)
+#include "../libft.h"
+#include    ""
+static void push(t_list **src, t_list **dest)
 {
-    t_node *a;
+    t_list *a;
 
       if(!src || !*src || !dest )
         return;
@@ -11,7 +12,7 @@ static void push(t_node **src, t_node**dest)
     *dest = a;
 }
 
-void pa(t_node **a, t_node **b)
+void pa(t_list **a, t_list **b)
 {
     if (!b || !*b || !a)
         return;
@@ -19,7 +20,7 @@ void pa(t_node **a, t_node **b)
     ft_printf("pa\n");
 }
 
-void pb(t_node **a, t_node **b)
+void pb(t_list **a, t_list **b)
 {
     if (!a || !*a || !b)
         return;

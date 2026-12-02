@@ -1,7 +1,8 @@
-static void swap(t_node **stack)
+#include "../libft.h"
+static void swap(t_list **stack)
 {
-    t_node *first;
-    t_node *second;
+    t_list *first;
+    t_list *second;
 
     if(!stack || !*stack || !(*stack) -> next)
         return;
@@ -11,7 +12,7 @@ static void swap(t_node **stack)
     second -> next = first;
     *stack = second;
 }
-void sa(t_node **a)
+void sa(t_list **a)
 {
     if (!a || !*a || !(*a)->next)
         return;
@@ -19,14 +20,14 @@ void sa(t_node **a)
     ft_printf("sa\n");
 }
 
-void sb(t_node **b)
+void sb(t_list **b)
 {
     if (!b || !*b || !(*b)->next)
         return;
     swap(b);
     ft_printf("sb\n");
 }
-void ss(t_node **a, t_node **b)
+void ss(t_list **a, t_list **b)
 {
   
    int performed = 0;

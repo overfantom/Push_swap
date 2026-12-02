@@ -169,5 +169,6 @@ int	main(int ac, char **av)
 	}
 	printf("correct\n");
 	//print_list(head);
-	radix(&stack_A,&stack_B);
+	//radix(&stack_A,&stack_B);
+	simple_sort(&stack_A, &stack_B);
 }

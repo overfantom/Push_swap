@@ -1,4 +1,4 @@
-int stack_size(t_node *stack)
+int stack_size(t_list *stack)
 {
     int count;
     count = 0;
@@ -10,7 +10,7 @@ int stack_size(t_node *stack)
     }
     return (count);
 }
-int find_min(t_node *stack)
+int find_min(t_list *stack)
 {
     int min;
     if(!stack)
@@ -24,7 +24,7 @@ int find_min(t_node *stack)
     }
     return (min);
 }
-int find_min_position(t_node *stack)
+int find_min_position(t_list *stack)
 {
     int min;
     int pos;
@@ -42,7 +42,7 @@ int find_min_position(t_node *stack)
     }
     return (-1);
 }
-int find_max_index(t_node *stack)
+int find_max_index(t_list *stack)
 {
     int max;
     if(!stack)
@@ -65,7 +65,7 @@ int get_chunk_size(int size)
         chunk++;
     return (chunk);
 }
-int find_max_pos(t_node *stack)
+int find_max_pos(t_list *stack)
 {
     int max;
     int pos;
