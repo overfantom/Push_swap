@@ -1,13 +1,14 @@
 #include "../ft_printf/ft_printf.h"
 #include "../libft.h"
 #include "../operations/operations.h"
+#include "../utils/utils.h"
 void bring_max_to_top(t_list **b)
 {
     int rot;
     int max_index_pos;
     int size_b;
 
-    size_b = stack_size(*b);
+    size_b = ft_lstsize(*b);
     max_index_pos = find_max_pos(*b);
     if(max_index_pos ==0)
         return;
@@ -47,7 +48,7 @@ void medium_sort(t_list **a, t_list **b)
     while(*a)
     {
         i = 0;
-        size = ft_lst_size(*a);
+        size = ft_lstsize(*a);
         while( *a && i++ < size)
         {
             if((*a)->index >= start && (*a)->index <= end)

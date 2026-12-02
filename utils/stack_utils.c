@@ -1,4 +1,5 @@
 #include "../libft.h"
+#include "../stack.h"
 int stack_size(t_list *stack)
 {
     int count;

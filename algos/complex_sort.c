@@ -2,7 +2,7 @@
 #include "../stack.h"
 #include <stdio.h>
 #include "../ft_printf/ft_printf.h"
-#include "utils/utils.h"
+#include "../utils/utils.h"
 void del(void *node)
 {
 	free(node);
