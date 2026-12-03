@@ -78,15 +78,13 @@ static int fine_input(char *tokens)
 	int n;
 	int flag = 0;
 	n = 0;
-	//if(tokens[n]=='-' || tokens[n]=='+')
-	//	n++;
+	if(flag = is_flag(&tokens[n]))
+		return flag;
+	if(tokens[n]=='-' || tokens[n]=='+')
+		n++;
 	while(tokens[n])
 	{
-		if(flag = is_flag(&tokens[n]))
-		{
-			return flag;
-		}
-		else if(!ft_isdigit(tokens[n]))
+		if(!ft_isdigit(tokens[n]))
 			return 0;
 		n++;
 	}
