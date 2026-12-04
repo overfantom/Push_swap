@@ -1,8 +1,9 @@
-double	compute_disorder(t_node *stack)
+#include "libft.h"
+double	compute_disorder(t_list *stack)
 {
 	double	mistakes;
 	double	total_pairs;
-	t_node	*next;
+	t_list	*next;
 
 	mistakes = 0;
 	total_pairs = 0;
@@ -12,7 +13,7 @@ double	compute_disorder(t_node *stack)
 		while (next)
 		{
 			total_pairs += 1;
-			if (stack->index > next->index)
+			if (*(int *)stack->content > *(int *)next->content)
 				mistakes += 1;
 			next = next->next;
 		}

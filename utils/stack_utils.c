@@ -1,15 +1,16 @@
 #include "../libft.h"
-int stack_size(t_list *stack)
+#include "../operations/operations.h"
+void del(void *node)
 {
-    int count;
-    count = 0;
-
-    while(stack)
-    {
-        stack = stack-> next;
-        count ++;
-    }
-    return (count);
+	free(node);
+}
+void *empty(void *node)
+{
+	int *copy = malloc(sizeof(int));
+	if (!copy)
+		return NULL;
+	*copy = *(int *)node;
+	return copy;
 }
 int find_min(t_list *stack)
 {
