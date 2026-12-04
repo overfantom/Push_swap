@@ -35,6 +35,8 @@ int	main(int ac, char **av)
 
 	if(algo == 2)
 	{
+		simple_sort(&stack_A, &stack_B,bench);
+	}
 	else if(algo == 3)
 	{
 		medium_sort(&stack_A, &stack_B,bench);
@@ -43,7 +45,7 @@ int	main(int ac, char **av)
 	{
 		complex_sort(&stack_A, &stack_B,bench);
 	}
-	else if(algo = 5)
+	else if(algo = 5 || algo == 1)
 	{
 		if(compute_disorder(stack_A)<0.2)
 			simple_sort(&stack_A, &stack_B,bench);

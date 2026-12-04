@@ -201,8 +201,8 @@ int     create_stack(char **tokens,t_list **head,int *bench)
                 index++;
 
         }
-	if(exist == 1)
-		ft_lstclear(head,free);
+	//if(exist == 1)
+	//	ft_lstclear(head,free);
         return exist;
 }
 void print_list(t_list *list)

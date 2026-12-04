@@ -18,3 +18,4 @@ void	benchmark_printer(t_bench bench)
 	ft_printf("[bench] total_ops:	%d\n",bench.strategy);
 	ft_printf("[bench] sa:	%d sb:	%d ss:	%d pa:	%d pb:	%d\n",bench.sa,bench.sb,bench.ss,bench.pa,bench.pb);
 	ft_printf("[bench] ra:	%d rb:	%d rr:	%d rra:	%d rrb:	%d rrr:	%d\n",bench.ra,bench.rb,bench.rr,bench.rra,bench.rrb,bench.rrr);
+}
