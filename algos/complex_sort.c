@@ -3,15 +3,6 @@
 #include "../ft_printf/ft_printf.h"
 #include "../utils/utils.h"
 #include "../operations/operations.h"
-void print_list(t_list *list)
-{
-    while (list)
-    {
-        printf("%d ranking(%d)\n", *(int *)list->content,list->index);
-        list = list->next;
-    }
-    printf("\n");
-}
 void	class(t_list **stack_A, t_list **stack_B)
 {
 	int size = ft_lstsize(*stack_A);
@@ -52,5 +43,4 @@ void	complex_sort(t_list **stack_A, t_list **stack_B)
 	//print_list(copy);
 	set_rank(stack_A, &copy);
 	class(stack_A, stack_B);
-	print_list(*stack_A);
 }
