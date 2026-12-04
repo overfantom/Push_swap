@@ -188,6 +188,7 @@ int	main(int ac, char **av)
 	t_list	*stack_A;
 	t_list	*stack_B; 
 	int algo;
+	t_bench bench;
 
 	stack_A = NULL;
 	stack_B = NULL;
@@ -203,14 +204,14 @@ int	main(int ac, char **av)
 	printf("correct\n");
 	if(algo == 2)
 	{
-		simple_sort(&stack_A, &stack_B);
+		simple_sort(&stack_A, &stack_B,&bench);
 	}
 	else if(algo == 3)
 	{
-		medium_sort(&stack_A, &stack_B);
+		medium_sort(&stack_A, &stack_B,&bench);
 	}
 	else if(algo == 4)
 	{
-		complex_sort(&stack_A, &stack_B);
+		complex_sort(&stack_A, &stack_B,&bench);
 	}
 }
