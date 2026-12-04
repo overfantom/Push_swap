@@ -4,6 +4,7 @@
 #include "../utils/utils.h"
 #include "../main_utils.h"
 #include "stdio.h"
+void	benchmark_printer(t_bench bench);
 void simple_sort(t_list **a, t_list **b,int bench)
 {
     int size;
@@ -48,5 +49,5 @@ void simple_sort(t_list **a, t_list **b,int bench)
 	benchmark.pa += 1;
     }
     if(bench)
-    	printf("ra: %d rra: %d pb: %d pa: %d\n",benchmark.ra,benchmark.rra,benchmark.pb,benchmark.pa);
+	    benchmark_printer(benchmark);
 }

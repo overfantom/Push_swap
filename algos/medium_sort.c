@@ -4,6 +4,7 @@
 #include "../utils/utils.h"
 #include "../main_utils.h"
 #include "stdio.h"
+void benchmark_printer(t_bench bench);
 void bring_max_to_top(t_list **b,t_bench *benchmark)
 {
     int rot;
@@ -46,7 +47,7 @@ void    push_back_to_a(t_list **a, t_list **b,t_bench *benchmark,int bench)
 	benchmark->pa += 1;
     }
     if(bench)
-    	printf("pa: %d ra: %d rb: %d rrb: %d\n",benchmark->pa,benchmark->ra,benchmark->rb,benchmark->rrb);
+	    benchmark_printer(*benchmark);
 }
 void medium_sort(t_list **a, t_list **b,int bench)
 {

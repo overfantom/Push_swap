@@ -1,5 +1,6 @@
 #ifndef MAIN_UTILS_H
 #define MAIN_UTILS_H
+#include "libft.h"
 int      words_counter(int ac, char **av);
 int      words_copy(int ac, char **av,char **tokens);
 int     is_flag(char *tokens);
