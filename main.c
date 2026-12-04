@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include "algos/algos.h"
 #include "main_utils.h"
+
+double	compute_disorder(t_list *stack);
 int	main(int ac, char **av)
 {
 	int word_count;
@@ -18,28 +20,40 @@ int	main(int ac, char **av)
 	if(!words_copy(ac,av,tokens))
 		return(1);
 	algo = create_stack(tokens,&stack_A,&bench);
-	//printf("%d",algo);
 	if(!stack_A)
 	{
 		printf("error\n");
 		return(1);
 	}
-	//printf("correct\n");
 	if(bench==1)
 	{
 		printf("bench");
 	}
+	if(compute_disorder(stack_A)==0)
+	{
+		return 0;
+	}
+
 	if(algo == 2)
 	{
-		simple_sort(&stack_A, &stack_B);
+		simple_sort(&stack_A, &stack_B,bench);
 	}
 	else if(algo == 3)
 	{
-		medium_sort(&stack_A, &stack_B);
+		medium_sort(&stack_A, &stack_B,bench);
 	}
 	else if(algo == 4)
 	{
-		complex_sort(&stack_A, &stack_B);
+		complex_sort(&stack_A, &stack_B,bench);
 	}
-	print_list(stack_A);
+	else if(algo = 5)
+	{
+		if(compute_disorder(stack_A)<0.2)
+			simple_sort(&stack_A, &stack_B,bench);
+		else if(compute_disorder(stack_A)>0.2 && compute_disorder(stack_A)<0.5)
+			medium_sort(&stack_A, &stack_B,bench);
+		else
+			complex_sort(&stack_A, &stack_B,bench);
+	}
+	//print_list(stack_A);
 }

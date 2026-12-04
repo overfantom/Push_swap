@@ -111,7 +111,7 @@ int repetition_check(t_list *head,int tmp)
 }
 int flag_repititions(int algo, int exist)
 {
-	if((algo == 2 || algo == 3 || algo == 4 || exist == 5) && (exist == 2 ||exist == 3 || exist == 4|| exist == 5))
+	if((algo == 2 || algo == 3 || algo == 4 || algo == 5) && (exist == 2 ||exist == 3 || exist == 4|| exist == 5))
 		return 1;
 	return 0;
 }
@@ -170,7 +170,7 @@ int     create_stack(char **tokens,t_list **head,int *bench)
 		{
 			*bench += is_bench(tokens[index]);
 		}
-                else if((exist == 1) && (algo == 2 ||algo == 3 || algo == 4))
+                else if((exist == 1) && (algo == 2 ||algo == 3 || algo == 4 || algo ==5))
                 {
                         exist = algo;
                 }
